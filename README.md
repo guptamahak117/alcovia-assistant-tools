@@ -6,15 +6,33 @@ A small FastAPI service implementing the eight tools in the take-home. It uses t
 
 Python 3.10+ recommended.
 
+**Windows (PowerShell):**
+
 ```bash
 python -m venv .venv
-source .venv/bin/activate        # Windows: .venv\Scripts\activate
+.venv\Scripts\activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload
 ```
 
-The service listens on `http://127.0.0.1:8000`. Run tests with `pytest -q`. `POST /reset` restores the bundled JSON data and clears the action log.
+**macOS / Linux:**
 
+```bash
+python -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+uvicorn app.main:app --reload
+```
+
+The service listens on `http://127.0.0.1:8000`.
+
+Run tests:
+
+```bash
+pytest -q
+```
+
+`POST /reset` restores the bundled JSON data and clears the action log.
 ## Data observations and decisions
 
 - `meta.json` is the only clock: its `now` value is `2026-12-21T10:00:00+05:30`. The host clock is never consulted.
